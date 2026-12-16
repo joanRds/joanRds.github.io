@@ -133,6 +133,11 @@ h2 em{font-style:normal;color:var(--acc)}
 a.repo:hover{padding-left:14px;background:linear-gradient(90deg,rgba(255,121,0,.1),transparent)}
 a.repo h3::after{content:"↗";font-family:var(--mono);color:var(--acc);font-size:1rem}
 .private{opacity:.7}
+.steps{list-style:none;counter-reset:s;margin:18px 0 4px;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.97rem}
+.steps li::before{content:"0" counter(s);font-family:var(--mono);font-size:.78rem;color:var(--acc);padding-top:3px}
+.steps li strong{color:var(--ink);font-weight:600}
+
 
 /* CONTACT */
 .contact h2{font-size:clamp(3rem,11vw,9rem);line-height:.88;letter-spacing:-.06em}
@@ -278,6 +283,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <circle r="3.2" class="pk"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M383 127 L288 113"/></circle><circle r="3.2" class="pk"><animateMotion dur="2.8s" begin="0.6s" repeatCount="indefinite" path="M383 127 L479 33"/></circle><circle r="3.2" class="pk"><animateMotion dur="2.6s" begin="1.1s" repeatCount="indefinite" path="M383 127 L340 223"/></circle><circle r="3.2" class="pk"><animateMotion dur="2.2s" begin="0.3s" repeatCount="indefinite" path="M288 113 L245 191"/></circle><circle r="3.2" class="pk"><animateMotion dur="2.7s" begin="1.5s" repeatCount="indefinite" path="M245 191 L340 223"/></circle><line x1="20" y1="20" x2="48" y2="20" class="l2"/><text x="56" y="24" class="lbl">Haut débit</text><line x1="20" y1="40" x2="48" y2="40" class="l1"/><text x="56" y="44" class="lbl">Bas débit</text>
 </svg>
       <p style="margin-top:18px"><strong style="color:var(--ink)">Routage :</strong> OSPF en intra-domaine, BGP pour le peering inter-domaine. <strong style="color:var(--ink)">Infra :</strong> switches, VLANs et services de base (DNS, serveurs Web).</p>
+    </div>
+    <div class="feature">
+      <div class="tagline"><h3>Vidéos IA</h3><span class="lang">Projet perso · Remotion × ElevenLabs</span></div>
+      <p class="desc">Des vidéos verticales (9:16) sur l'automobile, fabriquées entièrement en code. Chaque vidéo est un projet React rendu en MP4 avec Remotion. Le script est lu par une voix IA générée avec ElevenLabs, et le moment exact où chaque mot est prononcé pilote les animations et les sous-titres karaoké. Le résultat est prêt pour TikTok, Instagram Reels et YouTube Shorts.</p>
+      <div class="tags"><span class="tag">Remotion</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">ElevenLabs</span><span class="tag">Claude Code</span><span class="tag">API Buffer</span></div>
+      <ol class="steps">
+        <li><span><strong>Cahier des charges.</strong> Le script, le découpage en scènes, la palette et les mots-clés à afficher en grand.</span></li>
+        <li><span><strong>Voix off.</strong> ElevenLabs lit le script scène par scène et renvoie l'audio avec le timing de chaque mot.</span></li>
+        <li><span><strong>Durées calées sur la voix.</strong> Une scène dure le temps de sa voix, plus une courte respiration.</span></li>
+        <li><span><strong>Animations déclenchées par les mots.</strong> Plans, chiffres, tampons et bruitages s'accrochent à l'instant où le mot est dit.</span></li>
+        <li><span><strong>Contrôle puis rendu.</strong> Vérification du code et d'images de contrôle, puis rendu complet en MP4.</span></li>
+        <li><span><strong>Publication automatisée.</strong> Envoi vers les réseaux via l'API de Buffer.</span></li>
+      </ol>
+      <p style="margin-top:18px">Claude Code travaille dans le projet avec des fichiers de notes qu'il relit à chaque session : règles de style, choix de voix, retours déjà donnés. Il ne repart donc jamais de zéro.</p>
     </div>
     <div class="repos" id="repos">
       <a class="repo" href="https://github.com/joanRds/travel-guide-skill" target="_blank" rel="noopener"><h3>travel-guide-skill <span class="lang">Skill Claude</span></h3><p>Skill pour Claude : un guide de voyage personnel. Il apprend tes goûts (questionnaire ou export Polarsteps), puis cherche vols directs low-cost, dates, fourchettes d'hôtel et activités, et rédige une fiche par destination, en séparant ce qui est confirmé de ce qui est estimé.</p></a>

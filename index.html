@@ -280,6 +280,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <p style="margin-top:18px"><strong style="color:var(--ink)">Routage :</strong> OSPF en intra-domaine, BGP pour le peering inter-domaine. <strong style="color:var(--ink)">Infra :</strong> switches, VLANs et services de base (DNS, serveurs Web).</p>
     </div>
     <div class="repos" id="repos">
+      <a class="repo" href="https://github.com/joanRds/travel-guide-skill" target="_blank" rel="noopener"><h3>travel-guide-skill <span class="lang">Skill Claude</span></h3><p>Skill pour Claude : un guide de voyage personnel. Il apprend tes goûts (questionnaire ou export Polarsteps), puis cherche vols directs low-cost, dates, fourchettes d'hôtel et activités, et rédige une fiche par destination, en séparant ce qui est confirmé de ce qui est estimé.</p></a>
       <a class="repo" href="https://github.com/joanRds/MakeUrShop" target="_blank" rel="noopener"><h3>MakeUrShop <span class="lang">Vue</span></h3><p>Mise en place de ton site e-commerce en 10 minutes — projet de 4ᵉ année à Polytech Nancy. Un peu d'IA, mais surtout beaucoup de travail personnel.</p></a>
       <a class="repo" href="https://github.com/joanRds/Budget_Management_Mobile_App" target="_blank" rel="noopener"><h3>PennyWise <span class="lang">Kotlin</span></h3><p>Application de gestion de budget en Kotlin et Jetpack Compose — projet de 4ᵉ année, réalisé avant que l'IA ne s'intègre pleinement à mon workflow.</p></a>
       <div class="repo private"><h3>DBaaS <span class="lang">Vue</span></h3><p>Plateforme de gestion de bases de données — projet de CI/CD à Polytech Nancy (dépôt privé).</p></div>
@@ -323,13 +324,14 @@ fetch('https://api.github.com/users/joanRds/repos?per_page=100&sort=updated')
     const box = document.getElementById('repos');
     const priv = box.querySelector('.private');
     const meta = {
+      'travel-guide-skill': {lang:'Skill Claude', desc:"Skill pour Claude : un guide de voyage personnel. Il apprend tes goûts (questionnaire ou export Polarsteps), puis cherche vols directs low-cost, dates, fourchettes d'hôtel et activités, et rédige une fiche par destination, en séparant ce qui est confirmé de ce qui est estimé."},
       'Budget_Management_Mobile_App': {title:'PennyWise', desc:"Application de gestion de budget en Kotlin et Jetpack Compose — projet de 4ᵉ année, réalisé avant que l'IA ne s'intègre pleinement à mon workflow."},
       'MakeUrShop': {desc:"Mise en place de ton site e-commerce en 10 minutes — projet de 4ᵉ année à Polytech Nancy. Un peu d'IA, mais surtout beaucoup de travail personnel."}
     };
     const esc = s => (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     box.innerHTML = repos.map(r => `
       <a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
-        <h3>${esc((meta[r.name]||{}).title || r.name)} <span class="lang">${esc(r.language || '')}</span></h3>
+        <h3>${esc((meta[r.name]||{}).title || r.name)} <span class="lang">${esc((meta[r.name]||{}).lang || r.language || '')}</span></h3>
         <p>${esc((meta[r.name]||{}).desc || r.description) || 'Dépôt public.'}</p>
       </a>`).join('');
     if(priv) box.appendChild(priv);

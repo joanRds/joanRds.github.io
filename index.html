@@ -338,7 +338,7 @@ document.querySelectorAll('.reveal').forEach(n => io.observe(n));
 fetch('https://api.github.com/users/joanRds/repos?per_page=100&sort=updated')
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(list => {
-    const repos = list.filter(r => !r.private && !['souslecapot_videos','joanRds','joanRds.github.io'].includes(r.name));
+    const repos = list.filter(r => !r.private && ['MakeUrShop','Budget_Management_Mobile_App','travel-guide-skill'].includes(r.name));
     if(!repos.length) return;
     const box = document.getElementById('repos');
     const priv = box.querySelector('.private');
